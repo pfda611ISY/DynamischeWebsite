@@ -1,0 +1,740 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --primary: #00e5ff;
+  --secondary: #007bff;
+  --darkwhite: black;
+  --whitedark: white;
+  --white: white;
+  --cardbg:  rgb(36, 36, 36) ;
+  --uppercardli: rgb(156, 156, 156);
+  --uppercardsh: 0 10px 20px rgba(0, 0, 0, 0.65);
+  --uppercard: rgb(69, 242, 152);
+  --bluesecbg: rgb(3, 15, 22);
+  --uppercardbc: rgb(57, 255, 20);
+  font-family: 'Poppins', sans-serif;     /* fonts */
+
+}
+
+header:has(input#toggle-button:checked)+main {
+  --primary: #050599;
+  --darkwhite: white;
+  --whitedark: black;
+  --uppercard: rgb(75, 209, 233);
+  --uppercardbc: rgb(20, 228, 255);
+  --bluesecbg: rgb(244, 250, 254) ;
+  --uppercardsh: 0 10px 20px rgba(165, 162, 162, 0.65);
+  --cardbg:  #ffffff;
+  --uppercardli: rgb(102, 102, 102) ;
+}
+
+/*  LAYOUT SECTION  */
+body {
+  grid-template-areas:
+    "header"
+    "main"
+    "footer";
+  grid-template-rows: auto 1fr auto;
+  margin: 0 auto;
+  background-color: white;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/*  HEADER SECTION  */
+header {
+  grid-area: header;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  height: auto;
+  background: rgba(0, 0, 0, 0);
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  justify-content: center;
+  justify-self: center;
+  color: white;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom right, rgba(0, 0, 0, 0.8), rgba(0, 10, 25, 0.7));
+  z-index: -1;
+}
+header video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.textheader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 60%;
+  height: auto;
+  font-size: 1.38rem;
+  text-align: center;
+  margin: 80px 0 0 0;
+}
+#underheadertext {
+  font-size: 16px;
+}
+.textheader h1 {
+  margin: 22px 0 20px 0;
+}
+.input-container {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--uppercardli);
+  border-radius: 22px;
+  overflow: hidden;
+  width: 70%;
+  height: 50px;
+  margin: 20px 0 20px 0;
+}
+.input-container button {
+  border: none;
+  background-color: var(--whitedark);
+  color: var(--darkwhite);
+  padding: 8px 12px;
+  cursor: pointer;
+  width: 100px;
+  height: 60px;
+}
+.input-container input {
+  border: none;
+  padding: 8px;
+  flex: 1;
+  outline: none;
+  height: 60px;
+  background-color: var(--darkwhite)
+}
+.input-container button:hover {
+  background-color: var(--primary);
+}
+
+/*  MAIN SECTION  */
+main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--darkwhite);
+}
+.whitesection {
+  max-width: 1900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 60px;
+  background-color: var(--darkwhite);
+}
+
+/*  UPPERCARDSECTION  */
+.uppercardbutton {
+  width: 34%;
+  border: 2px solid var(--uppercardbc);
+  height: 44px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+}
+.uppercardbutton button {
+  width: 50%;
+  height: 38px;
+  margin: 5px;
+  border-radius: 30px;
+  border: none;
+}
+#monatb {
+  background-color: var(--whitedark);
+  color: var(--darkwhite);
+}
+#jahrb {
+  background-color: var(--darkwhite);
+  color: var(--whitedark);
+}
+#jahrb:hover {
+  background-color: var(--whitedark);
+  color: var(--darkwhite);
+}
+.uppercardbutton button:hover {
+  background-color: var(--whitedark);
+  color: var(--darkwhite);
+}
+.uppercardsection {
+  display: grid;
+  height: 780px;
+  grid-template-columns: 22% 22% 22% 25%;
+  grid-template-rows: 100%;
+  max-width: 1900px;
+  gap: 1rem;
+  margin: 50px 0 0 0;
+  width: 100%;
+  justify-content: center;
+}
+.value {
+  font-size: 30px;
+  margin: 1rem 0 0 1.2rem;
+  color: var(--whitedark);
+}
+.zielgruppetext {
+  margin: 1rem 0 0 1.2rem;
+  color: var(--whitedark);
+}
+.Preis {
+  font-size: 54px;
+  margin: 0.6rem 0 3rem 1.2rem;
+  color: var(--whitedark);
+}
+.uppercardsection h3 {
+  color: var(--whitedark);
+}
+hr {
+  width: 90%;
+}
+#mainbutton {
+  border-radius: 100px;
+  background-color: var(--darkwhite);
+  border: 2px solid var(--whitedark);
+  color: var(--whitedark);
+  height: 54px;
+  width: 26%;
+  margin: 20px 0 0 0;
+  font-weight: 550;
+  font-size: 20px;
+}
+#h1main {
+  font-size: 50px;
+  margin: 100px 0 60px 0;
+  color: var(--whitedark);
+}
+.uppercard1, .uppercard2, .uppercard3, .uppercard4 {
+  height: 740px;
+  background-color: var(--cardbg);
+  border-radius: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: var(--uppercardsh);
+  overflow: hidden;
+}
+.uppercard1:hover, .uppercard2:hover, .uppercard3:hover, .uppercard4:hover {
+    transform: scale(1.02);
+    box-shadow: 
+        0 10px 20px rgba(165, 160, 160, 0.5),
+        0 4px 8px rgba(10, 10, 10, 0.55);
+}
+.uppercard1, .uppercard2, .uppercard3 {
+  margin: 0 30px 0 0;
+}
+.uppercard1 ul, .uppercard2 ul, .uppercard3 ul, .uppercard4 ul {
+  position: relative;
+  padding: 0 0 0 1.2rem;
+  margin: 0.6rem 0;
+  list-style: none;
+}
+.uppercard1 li, .uppercard2 li, .uppercard3 li, .uppercard4 li {
+  position: relative;
+  padding: 0 0 0 2.2rem;
+  margin: 0.6rem 0;
+  list-style: none;
+  color: var(--uppercardli);
+  font-size: 17px;
+}
+.h3card {
+  margin: 30px 0 0 1.2rem;
+}
+.uppercard1 li::before, .uppercard2 li::before, .uppercard3 li::before, .uppercard4 li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.6rem;
+  height: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.4rem;
+  color: var(--neon);
+  font-weight: 700;
+}
+.head {
+  width: 100%;
+  text-align: center;
+  padding: 10px 10px 10px 10px;
+  background-color: var(--uppercard);
+}
+#rabatttag {
+  color: var(--whitedark);
+}
+.h3button {
+  font-size: 20px;
+  border-radius: 20px;
+  margin: 40px 0 0 0px;
+  width: 80%;
+  padding: 12px;
+  background-color: var(--whitedark);
+  color: var(--darkwhite);
+  border: 1px solid var(--whitedark);
+}
+.buttonupcard {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 20px 0;
+}
+.icon {
+  width: 60px;
+  height: auto;
+  padding: 5px;
+  transition: .3s;
+}
+.icon:hover {
+  transform: scale(1.3);
+}
+
+/*  LOWERCARDSECTION  */
+.lowercardsection {
+  display: grid;
+  grid-template-columns: 16% 16% 16% 20% 16%;
+  width: 100%;
+  max-width: 1900px;
+  height: 500px;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2em;
+}
+.lowercard1, .lowercard2, .lowercard3, .lowercard4, .lowercard5 {
+  width: 100%;
+  background-color: var(--cardbg);
+  height: 84%;
+  border-radius: 30px;
+  box-shadow: var(--uppercardsh);
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-sizing: border-box;
+  padding: 30px 30px 0 30px;
+  color: rgb(102, 102, 102);
+  font-size: 18px;
+}
+.lowercard1 h3, .lowercard2 h3, .lowercard3 h3, .lowercard4 h3, .lowercard5 h3 {
+  color: var(--whitedark);
+  margin: 10px 0 0 0;
+}
+.lowercard1 p, .lowercard2 p, .lowercard3 p, .lowercard4 p, .lowercard5 p {
+  margin: 10px 0 0 0;
+  color: var(--uppercardli);
+}
+.lowercard1:hover , .lowercard2:hover , .lowercard3:hover , .lowercard4:hover , .lowercard5:hover  {
+  transform: scale(1.04);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12), 
+              0 10px 14px var(--primary);
+}
+
+
+/*  BLUECARDSECTION  */
+.bluesectionfixed {
+  width: 100%;
+  background-color: var(--bluesecbg);
+}
+
+.bluesection {
+  height: auto;
+  background-color: var(--bluesecbg);
+  width: 100%;
+  max-width: 1900px;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.bluecards {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 52%;
+  margin: 0 0 80px 0;
+  color: var(--darkwhite);
+}
+.blueleftcard, .bluerightcard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 44%;
+  border-radius: 30px;
+  background-color: var(--cardbg);
+  overflow: hidden;
+}
+.bluerightcard {
+  margin: 0 0 0 20px;
+}
+#hblue {
+  margin: 60px 0 60px 0;
+  font-size: 50px;
+  width: 34%;
+  font-weight: 380;
+  text-align: center;
+  color: var(--whitedark);
+}
+.bluecardhead {
+  width: 100%;
+  font-size: 16px;
+  padding: 10px 0 10px 20px;
+  background-color: var(--uppercard);
+  color: var(--dark);
+}
+.kind {
+  margin: 20px 0 5px 20px;
+  font-size: 30px;
+  color: var(--whitedark);
+}
+.Preis {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0 0 10px 20px;
+}
+.bluesectext {
+  font-size: 18px;
+  text-align: left;
+  color: var(--uppercardli);
+  margin: 0 0 0 20px;
+}
+.infoblue {
+  height: 44px;
+  width: 30%;
+  font-size: 16px;
+  border-radius: 20px;
+  background-color: var(--whitedark);
+  color: var(--darkwhite);
+  font-weight: 700;
+  margin: 20px 0 20px 20px;
+  border: none;
+}
+
+/*  HAENDLERSECTION  */
+.haendler {
+  width: 100%;
+  max-width: 1900px;
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 800px;
+  color: var(--whitedark);
+  padding-bottom: 120px;
+
+}
+.heandlerfixed {
+  width: 100%;
+  background-color: var(--darkwhite);
+}
+.haendlerh {
+  font-size: 54px;
+  width: 60%;
+  text-align: center;
+  margin: 80px 0 40px 0;
+  line-height: 1.1;
+}
+.haendler hr {
+  width: 90%;
+  margin: 30px 0 0 0;
+}
+.haendlerlogo {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.haendlerlogo1, .haendlerlogo2 {
+  display: flex;
+  gap: 0;
+  font-size: 40px;
+  text-align: center;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+}
+.firmenname {
+  margin: 30px 0 30px 0;
+  width: 20%;
+}
+
+
+@media(max-width: 1300px) {
+  /*  HEADER */
+  .textheader {
+    width: 80%;
+    margin: 60px 0 0 0;
+  }
+  #underheadertext {
+    margin: 20px 0 0 0;
+    font-size: 14px;
+  }
+  .textheader h1 {
+    font-size: 1.6em;
+  }
+  .uppercardbutton {
+    width: 64%;
+  }
+
+   /*  MAIN */
+  .uppercardsection {
+    height: auto;
+    grid-template-columns: 42% 42%;
+    grid-template-rows: auto auto;
+    gap: 0.4rem;
+    margin: 30px 0 0 0;
+    align-items: center;
+  }
+  .Preis {
+    font-size: 34px;
+    margin: 0.6rem 0 2rem 1.2rem;
+  }
+  #mainbutton {
+    width: 60%;
+    margin: 20px 0 0 0;
+  }
+  #h1main {
+    font-size: 40px;
+    text-align: center;
+    margin: 80px 30px 60px 30px;
+  }
+  .uppercard1, .uppercard2, .uppercard3, .uppercard4 {
+    height: 820px;
+    margin: 0 30px 80px 0;
+  }
+  .h3card {
+    margin: 30px 1.2em 0 1.2em;
+  }
+  .head {
+    padding: 10px 0 10px 0;
+    height: 60px;
+  }
+  .lowercardsection {
+    grid-template-columns: 30% 30% 30%;
+    grid-template-rows: 440px 440px;
+    margin: auto auto 60px auto ;
+    height: auto;
+  }
+  .lowercard1, .lowercard2, .lowercard3, .lowercard5 {
+    width: 100%;
+    height: 420px;
+  }
+  .lowercard4 {
+    grid-column-start: 1;
+    grid-column-end: 3;
+    padding: 70px;
+    height: 420px;
+  }
+
+   /*  BLUESECTION */
+  .bluesectext {
+    margin: 0 10px 0 20px;
+  }
+  .infoblue {
+    width: 50%;
+  }
+  .haendlerh {
+    width: 80%;
+  }
+}
+
+@media(max-width: 950px) {
+   /*  MAIN */
+  .uppercardbutton {
+    width: 64%;
+  }
+  .uppercardsection {
+    height: auto;
+    grid-template-columns: 42% 42%;
+    grid-template-rows: auto auto;
+    gap: 0.4rem;
+    margin: 30px 0 0 0;
+    align-items: center;
+  }
+  .uppercard1, .uppercard2, .uppercard3, .uppercard4 {
+    height: 820px;
+  }
+  .h3button {
+    margin: 20px 0 0 0px;
+  }
+
+   /*  HAENLDERSECTION */
+  .haendler {
+    padding: 0 0 80px 0;
+    height: auto;
+  }
+  .haendlerh {
+    font-size: 44px;
+    width: 80%;
+    margin: 60px 0 40px 0;
+  }
+  .haendlerlogo1 {
+    font-size: 34px;
+  }
+  .haendlerlogo2 {
+    font-size: 34px;
+  }
+  .firmenname {
+    width: 25%;
+  }
+}
+
+@media(max-width: 800px) {
+
+  /*  HEADER */
+  header {
+    min-height: 80vh;
+    padding: 2rem 1rem;
+  }
+  .textheader {
+    width: 90%;
+    font-size: 1.2rem;
+  }
+  .textheader p {
+    display: none;
+  }
+  #underheadertext {
+    margin: 10px 0 0 0;
+    font-size: 16px;
+    display: block;
+  }
+  .textheader h1 {
+    margin: 22px 0 24px 0;
+    font-size: 30px;
+  }
+  .input-container {
+    width: 90%;
+  }
+
+  /*   MAIN   */
+  .uppercardbutton {
+    width: 80%;
+  }
+  .uppercardsection {
+    height: auto;
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto auto auto;
+    gap: 0;
+    width: auto;
+    margin: 30px 0 0 0;
+  }
+  .uppercard1, .uppercard2, .uppercard3, .uppercard4 {
+    margin: 20px;
+    height: auto;
+  }
+  #mainbutton {
+    height: auto;
+    margin: 20px 0 0 0;
+    padding: 10px 10px;
+    width: 90%;
+    max-width: 400px;
+    font-size: 18px;
+  }
+  #h1main {
+    font-size: 30px;
+    margin: 140px 0 30px 0;
+    text-align: center;
+  }
+  #rabatttag {
+    text-align: center;
+  }
+  .lowercardsection {
+    grid-template-columns: 80%;
+    grid-template-rows: repeat(5, auto);
+    height: auto;
+    gap: 0px;
+    margin: 0 0 40px 0;
+    justify-items: center;
+  }
+  .lowercard1, .lowercard2, .lowercard3, .lowercard5, .lowercard4 {
+    height: auto;
+    padding: 30px;
+    margin: 0 0 30px 0;
+  }
+  .lowercard1, .lowercard2, .lowercard3, .lowercard5 {
+    font-size: 18px;
+  }
+  .lowercard4 {
+    grid-column-start: 1;
+    grid-column-end: 1;
+  }
+
+   /*  BLUECARDSECTION */
+  .bluecards {
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    width: 90%;
+  }
+  .blueleftcard {
+    width: 100%;
+    height: auto;
+    padding: 0 0 30px 0;
+  }
+  .bluerightcard {
+    width: 100%;
+    margin: 50px 0 0 0;
+    padding: 0 0 30px 0;
+  }
+  #hblue {
+    margin: 40px 0 60px 0;
+    font-size: 44px;
+    width: 70%;
+  }
+  .bluesectext {
+    margin: 5px 0 0 20px;
+  }
+  .infoblue {
+    width: 50%;
+    margin: 30px 0 0 20px;
+  }
+
+   /*  HAENDLERSECTION */
+  .haendler {
+    height: auto;
+  }
+  .haendlerh {
+    font-size: 40px;
+    width: 80%;
+    margin: 30px 0 30px 0;
+  }
+  .haendlerlogo {
+    flex-direction: row;
+  }
+  .firmenname {
+    height: 25%;
+    width: 100%;
+  }
+  .haendlerlogo1, .haendlerlogo2 {
+    flex-direction: column;
+    font-size: 30px;
+    width: 50%;
+  }
+}
+@media(max-width: 550px) {
+.textheader h1 {
+  margin: 42px 0 0px 0;
+}
+}
+.textheader {
+  margin: 100px 0 0 0;
+}
+@media(max-width: 400px) {
+.textheader h1{
+ font-size: 22px;
+ margin: 40px 0 0 0;
+}
+.textheader {
+  font-size: 1rem;
+  margin: 100px 0 0 0;
+}
+}

@@ -1,0 +1,435 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+
+:root {
+  /* Allgemeine Primär Farben - Dark Mode als Default */
+    --primaryColor: #00e5ff;           
+    --primaryDark: #00bcd4;            
+    --primaryLight: #93c5fd;          
+
+    /* Textfarben: Primär als auch Akzenttextfarben für Hervorhebungen */
+    --textPrimary: #f5f5f5;            
+    --backgroundLight: #0a0a0f;        
+    --backgroundWhite: #1a1a1f;        
+    
+    /* Akzentfarben */
+    --accentColor: #34d399;            
+    --borderColor: #333333;           
+    
+    /* Schatten */
+    --shadowSm: 0 1px 2px 0 rgba(255, 255, 255, 0.05);
+    --shadowMd: 0 4px 6px -1px rgba(255, 255, 255, 0.1);
+    --shadowLg: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
+    
+    /* Maximale Breite */
+    --maxWidth: 1200px;
+
+    /* fonts */
+    font-family: 'Poppins', sans-serif;
+}
+
+
+
+/* Light Mode - aktiviert durch Toggle im Header */
+header:has(input#toggle-button:checked) ~ main {
+  --primaryColor: #1e40af;
+  --primaryLight: #3b82f6;
+  --accentColor: #10b981;
+  --textPrimary: #1f2937;
+  --backgroundLight: #f9fafb;
+  --backgroundWhite: #ffffff;
+  --borderColor: #e5e7eb;
+  --shadowSm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadowMd: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadowLg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --primaryDark: #1e3a8a;
+}
+
+
+/* allgemeine Einstellungen */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--textPrimary);
+    background-color: var(--backgroundLight);
+    line-height: 1.6;
+}
+
+/* Hero Section */
+.ViewHero {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--backgroundLight);
+  padding: 4rem 0;
+}
+
+.heroWrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+.mainTitle {
+  margin: 150px 24px 24px;
+  color: var(--textPrimary);
+  font-weight: 800;
+  line-height: 1.2;
+  font-size: clamp(2.5rem, 5vw, 3.5rem); /*Dynamische font-size ohne Media Query */
+
+}
+
+.lead {
+  margin: 0 0 36px;
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem); /*Dynamische font-size ohne Media Query */
+  max-width: 70ch;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--textPrimary);
+  line-height: 1.7;
+}
+
+/* Main Content */
+.mainContent {
+  background-color: var(--backgroundLight);
+  padding: 5rem 0;
+}
+
+.container {
+  max-width: var(--maxWidth);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.sectionTitle {
+  font-size: clamp(2rem, 4vw, 2.5rem); /*Dynamische font-size ohne Media Query */
+  font-weight: 700;
+  text-align: center;
+  color: var(--textPrimary);
+  margin-bottom: 3rem;
+}
+
+.sectionIntro {
+  max-width: 800px;
+  margin: 0 auto 4rem;
+  text-align: center;
+  font-size: 1.125rem;
+  color: var(--textPrimary);
+  line-height: 1.8;
+}
+
+/* Kunden Grid */
+.kundenGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Dynamische Spaltenanzahl zwischen minmax ohne Media Query */
+  gap: 2rem;
+  margin-bottom: 5rem;
+}
+
+.kundenCard {
+  background: var(--backgroundWhite);
+  border-radius: 0.75rem;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadowSm);
+}
+
+.kundenCard:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--primaryColor) 0px 4px 15px -2px;
+  border-color: var(--primaryColor);
+}
+
+.kundenLogo {
+  width: 120px;
+  height: 80px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kundenLogo img {
+  width: 120px;
+  height: 80px;
+  object-fit: contain;
+  display: block;
+}
+
+.kundenName {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primaryColor);
+  margin-bottom: 0.5rem;
+}
+
+.kundenBranche {
+  font-size: 0.9rem;
+  color: var(--textPrimary);
+  margin-bottom: 1rem;
+}
+
+.kundenBeschreibung {
+  font-size: 0.95rem;
+  color: var(--textPrimary);
+  line-height: 1.6;
+}
+
+/* Referenzen Section */
+.referenzenSection {
+  background-color: var(--backgroundLight);
+  padding: 5rem 2rem;
+}
+
+.referenzCard {
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  background: var(--backgroundWhite);
+  padding: 2.5rem;
+  border-radius: 0.75rem;
+  border-right: 4px solid var(--accentColor);
+  box-shadow: var(--shadowMd);
+}
+
+.referenzCardReverse {
+  max-width: 800px;
+  margin: 0 auto 3rem; /* Abstand unten */
+  background: var(--backgroundWhite);
+  padding: 2.5rem;
+  border-radius: 0.75rem;
+  border-left: 4px solid var(--accentColor);
+  box-shadow: var(--shadowMd);
+}
+
+
+.referenzZitat {
+  font-size: 1.125rem;
+  font-style: italic;
+  color: var(--textPrimary);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.referenzAutor {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.autorName {
+  font-weight: 600;
+  color: var(--primaryColor);
+  margin-bottom: 0.25rem;
+}
+
+.autorPosition {
+  font-size: 0.9rem;
+  color: var(--textPrimary);
+}
+
+/* Statistiken */
+.statistiken {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Dynamische Spaltenanzahl zwischen minmax ohne Media Query */
+  gap: 2rem;
+  margin: 4rem 0;
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, var(--primaryLight) 0%, var(--primaryColor) 100%);
+  border-radius: 0.75rem;
+}
+
+.statistikItem {
+  text-align: center;
+  color: white;
+}
+
+.statistikZahl {
+  font-size: clamp(2.5rem, 4vw, 3.5rem); /*Dynamische font-size ohne Media Query */
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.statistikLabel {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* Kontakt Aufnehmen */
+.ctaSection {
+  text-align: center;
+  padding: 4rem 2rem;
+  background-color: var(--backgroundLight);
+}
+
+.ctaTitle {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  color: var(--textPrimary);
+  margin-bottom: 1rem;
+}
+
+.ctaText {
+  font-size: 1.125rem;
+  color: var(--textPrimary);
+  margin-bottom: 2rem;
+  max-width: 60ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  border-radius: 0.5rem;
+  background: var(--primaryColor);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadowLg);
+}
+
+.btn:hover {
+  background: var(--primaryDark);
+  transform: translateY(-2px);
+  box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+
+
+
+/* Responsive Design */
+/* Media Query bis 768 px */
+@media (max-width: 768px) {
+  .ViewHero {
+    padding: 2rem 0;
+  }
+
+  .heroWrapper {
+    padding: 2rem 1.5rem;
+  }
+
+  .mainTitle {
+    margin: 150px 24px 60px;
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+  }
+
+  .lead {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+  }
+
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  .kundenGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .statistiken {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .referenzenSection {
+    padding: 3rem 1.5rem;
+  }
+
+  .referenzCard,
+  .referenzCardReverse {
+    padding: 1.5rem;
+  }
+
+  .mainContent {
+    padding: 3rem 0;
+  }
+}
+
+/* Media Query bis 480 px */
+@media (max-width: 480px) {
+  .ViewHero {
+    padding: 1.5rem 0;
+  }
+
+  .heroWrapper {
+    padding: 1.5rem 1rem;
+  }
+
+  .mainTitle {
+    margin: 160px 16px 40px;
+    font-size: clamp(1.5rem, 8vw, 2rem);
+  }
+
+  .lead {
+    font-size: clamp(0.9rem, 4vw, 1.1rem);
+    margin-bottom: 24px;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .kundenGrid {
+    gap: 1.25rem;
+  }
+
+  .kundenCard {
+    padding: 1.5rem;
+  }
+
+  .referenzenSection {
+    padding: 2rem 1rem;
+  }
+
+  .referenzCard,
+  .referenzCardReverse {
+    padding: 1.25rem;
+  }
+
+  .statistiken {
+    padding: 2rem 1rem;
+    gap: 1.25rem;
+  }
+
+  .mainContent {
+    padding: 2rem 0;
+  }
+}
+
+/* Media Query bis 360 px */
+@media (max-width: 360px) {
+  .mainTitle {
+    margin: 170px 12px 30px;
+    font-size: 1.5rem;
+  }
+
+  .lead {
+    font-size: 0.9rem;
+  }
+
+  .kundenCard {
+    padding: 1.25rem;
+  }
+
+  .kundenName {
+    font-size: 1.1rem;
+  }
+}
+

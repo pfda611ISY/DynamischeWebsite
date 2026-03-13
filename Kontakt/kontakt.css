@@ -1,0 +1,829 @@
+/* ============================================================
+   Datei: kontakt.css
+   Beschreibung: Layout Kontakt-Seite
+   ============================================================ */
+
+/* ============================================================
+   Google Fonts
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* ============================================================
+   CSS-Variablen- Dark Mode (Standard) - Türkis
+   ============================================================ */
+:root {
+  --primary: #00e5ff;
+
+  --dark-bg: #0a0a0f;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --contact-form-bg: #ffffff;
+  --contact-icon-bg: #f5f5f5;
+
+
+
+  --text-light: #f5f5f5;
+  --text-muted: #b0b0b0;
+  --dark-text: #1a1a1f;
+
+  --glow-light: rgba(0, 229, 255, 0.3);
+  --box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+
+  --transition: 0.4s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ============================================================
+   CSS-Variablen - Light Mode (Blau)
+   ============================================================ */
+
+
+header:has(input#toggle-button:checked)~main {
+  --primary: #1e40af;
+  --dark-bg: #f9fafb;
+  --card-bg: #ffffff;
+  --contact-form-bg: #ffffff;
+  --contact-icon-bg: #f9fafb;
+
+  --text-light: #1a1a1f;
+  --text-muted: #555555;
+  --dark-text: #1a1a1f;
+
+  --glow-light: rgba(30, 64, 175, 0.2);
+  --box-shadow: 0 0 10px rgba(19, 74, 255, 0.3);
+}
+
+
+/* ============================================================
+   Reset & Grundlegende Einstellungen
+   ============================================================ */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+li {
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   Layout - Body & Main
+   ============================================================ */
+body {
+  background: var(--dark-bg);
+  color: var(--text-light);
+  overflow-x: hidden;
+  display: grid;
+  grid-template-areas:
+    "header"
+    "main";
+  grid-template-rows: 600px auto auto;
+  min-height: 100vh;
+  transition: background var(--transition), color var(--transition);
+}
+
+main {
+  background: var(--dark-bg);
+  grid-area: main;
+  transition: background var(--transition);
+}
+
+/* ============================================================
+   Trennlinie
+   ============================================================ */
+.line2 {
+  border: none;
+  height: 5px;
+  background-color: var(--primary);
+  margin-top: 20px;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+  grid-area: header;
+  background: url("bild-header-contact-freepik.jpg") center/cover no-repeat;
+  width: 100%;
+  transition: all var(--transition);
+}
+
+/* ============================================================
+   Button
+   ============================================================ */
+.btn {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  border-radius: 0.5rem;
+  background: var(--primary);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: var(--box-shadow);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================================
+   Kontaktbereich
+   ============================================================ */
+.section-contact {
+  padding: 80px 20px;
+  text-align: center;
+  background: var(--dark-bg);
+  transition: background var(--transition);
+}
+
+.container-contact-intro h1 {
+  color: var(--text-light);
+  font-weight: 700;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  transition: color var(--transition);
+}
+
+.container-contact-intro p {
+  color: var(--text-muted);
+  margin-bottom: 40px;
+  font-size: 1.1rem;
+  transition: color var(--transition);
+}
+
+.container-contact {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4%;
+  justify-content: space-between;
+}
+
+/* ============================================================
+   Kontaktinformationen
+   ============================================================ */
+.contact-info {
+  flex: 0 1 48%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 80px;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  background: var(--card-bg);
+  border-radius: 15px;
+  transition: all var(--transition);
+  border: 1px solid var(--glass);
+}
+
+.contact-info-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--box-shadow);
+}
+
+.contact-info-icon {
+  width: 60px;
+  height: 60px;
+  background: var(--contact-icon-bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.contact-info-icon i {
+  font-size: 30px;
+  color: var(--primary);
+  transition: color var(--transition);
+}
+
+.contact-info-content {
+  margin-left: 20px;
+  text-align: left;
+  flex: 1;
+}
+
+.contact-info-content h4 {
+  color: var(--primary);
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  font-weight: 600;
+  transition: color var(--transition);
+}
+
+.contact-info-content p {
+  color: var(--text-light);
+  line-height: 1.6;
+  font-size: 1rem;
+  transition: color var(--transition);
+}
+
+/* ============================================================
+   Kontaktformular
+   ============================================================ */
+.contact-form {
+  flex: 0 1 48%;
+  background: var(--contact-form-bg);
+  color: var(--dark-text);
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: var(--box-shadow);
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition);
+  border: 1px solid var(--glass);
+  margin-top: 80px;
+}
+
+.contact-form h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: var(--primary);
+  font-weight: 700;
+  transition: color var(--transition);
+}
+
+.contact-form .input-box {
+  position: relative;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.contact-form .input-box input,
+.contact-form .input-box textarea {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 2px solid var(--primary);
+  outline: none;
+  font-size: 1rem;
+  background: transparent;
+  color: var(--dark-text);
+  transition: all var(--transition);
+  font-family: 'Poppins', sans-serif;
+}
+
+.contact-form .input-box textarea {
+  min-height: 100px;
+  resize: vertical;
+  margin-top: 20px;
+}
+
+.contact-form .input-box label {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  padding: 0;
+  font-size: 1rem;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.contact-form .input-box input:focus,
+.contact-form .input-box textarea:focus {
+  border-bottom-color: var(--primary);
+}
+
+/* Label Animation beim Fokus*/
+.contact-form .input-box input:focus~label,
+.contact-form .input-box input:valid~label,
+.contact-form .input-box textarea:focus~label,
+.contact-form .input-box textarea:valid~label {
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transform: translateY(-24px);
+}
+
+/* Submit Button */
+.contact-form .input-box input[type="submit"] {
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  padding: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 10px;
+  border-radius: 50px;
+  transition: all var(--transition);
+  box-shadow: 0 0 20px var(--glow-light);
+}
+
+.contact-form .input-box input[type="submit"]:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px var(--glow-light);
+}
+
+
+/* ============================================================
+   Locations-Karte
+   ============================================================ */
+.section-map {
+  background: var(--dark-bg);
+  color: var(--text-light);
+  text-align: center;
+  padding: 80px 20px;
+  transition: all var(--transition);
+}
+
+/* Überschriften */
+.container-map-intro h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--primary);
+  transition: color var(--transition);
+}
+
+.container-map-description h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: var(--text-light);
+  transition: color var(--transition);
+}
+
+.container-map-description p {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--primary);
+  transition: color var(--transition);
+}
+
+/* Karten Container */
+.container-map {
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  margin-top: 50px;
+}
+
+.german-map {
+  position: relative;
+  max-width: 800px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.german-map img {
+  width: 60%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 0 30px var(--glow-light);
+  transition: all var(--transition);
+}
+
+/* ============================================================
+   Karten-Pins
+   ============================================================ */
+.pin {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--primary);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--glow-light);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: pulse 2s infinite;
+
+  /* wichtig: ermöglicht sichtbaren Fokus, sonst nicht möglich */
+  outline: none;
+}
+
+/* Tastatur-Fokus (TAB) – WCAG */
+.pin:focus {
+  outline: 3px solid var(--primary);
+  outline-offset: 5px;
+  box-shadow: 0 0 25px var(--primary);
+  transform: scale(1.4);
+}
+
+/* Pulse-Animation */
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+/* Tooltip beim Hover */
+.pin span {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  color: var(--dark-text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  font-weight: 600;
+  box-shadow: var(--box-shadow);
+  border: 1px solid var(--glass);
+}
+
+/* Hover-Ring-Effekt */
+.pin::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  background: var(--primary);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.pin:hover {
+  transform: scale(1.5);
+  box-shadow: 0 0 30px var(--glow-strong);
+  animation: none;
+}
+
+.pin:hover::before {
+  opacity: 0.3;
+}
+
+.pin:hover span {
+  opacity: 1;
+}
+
+.pin.Kirchheim {
+  top: 72%;
+  left: 48%;
+}
+
+.pin.Berlin {
+  top: 33%;
+  left: 64%;
+}
+
+.pin.Hamburg {
+  top: 22%;
+  left: 50%;
+}
+
+
+
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+@media (max-width: 1200px) {
+  body {
+    grid-template-rows: 500px auto auto;
+  }
+
+  .container-contact-intro h1 {
+    font-size: 2.2rem;
+  }
+
+  .container-map-intro h2 {
+    font-size: 2.2rem;
+  }
+
+  .container-map-description h2 {
+    font-size: 1.8rem;
+  }
+
+  .container-map-description p {
+    font-size: 2.2rem;
+  }
+
+  .german-map img {
+    width: 70%;
+  }
+}
+
+@media (max-width: 1000px) {
+  body {
+    grid-template-rows: 450px auto auto;
+  }
+
+  .section-contact {
+    padding: 60px 20px;
+  }
+
+  .container-contact {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .contact-info,
+  .contact-form {
+    flex: 0 1 100%;
+    margin-top: 40px;
+  }
+
+  .contact-form {
+    padding: 30px;
+  }
+
+  .section-map {
+    padding: 60px 20px;
+  }
+
+  .german-map img {
+    width: 80%;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    grid-template-rows: 400px auto auto;
+  }
+
+  .container-contact-intro h1 {
+    font-size: 2rem;
+  }
+
+  .container-contact-intro p {
+    font-size: 1rem;
+  }
+
+  .contact-info-item {
+    padding: 15px;
+  }
+
+  .contact-info-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .contact-info-icon i {
+    font-size: 24px;
+  }
+
+  .contact-info-content h4 {
+    font-size: 1.1rem;
+  }
+
+  .contact-info-content p {
+    font-size: 0.9rem;
+  }
+
+  .contact-form h2 {
+    font-size: 1.8rem;
+  }
+
+  .container-map-intro h2 {
+    font-size: 2rem;
+  }
+
+  .container-map-description h2 {
+    font-size: 1.6rem;
+  }
+
+  .container-map-description p {
+    font-size: 2rem;
+  }
+
+  .german-map img {
+    width: 90%;
+  }
+
+  .pin {
+    width: 14px;
+    height: 14px;
+  }
+
+  .pin span {
+    font-size: 0.8rem;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    grid-template-rows: 300px auto auto;
+  }
+
+  .section-contact {
+    padding: 40px 15px;
+  }
+
+  .container-contact-intro h1 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+  }
+
+  .container-contact-intro p {
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+  }
+
+  .contact-info,
+  .contact-form {
+    margin-top: 30px;
+  }
+
+  .contact-form {
+    padding: 25px 20px;
+  }
+
+  .contact-form h2 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+  }
+
+  .contact-form .input-box {
+    margin-bottom: 25px;
+  }
+
+  .contact-form .input-box input[type="submit"] {
+    padding: 12px;
+    font-size: 1rem;
+  }
+
+  .section-map {
+    padding: 40px 15px;
+  }
+
+  .container-map-intro h2 {
+    font-size: 1.8rem;
+  }
+
+  .container-map-description h2 {
+    font-size: 1.4rem;
+    margin-bottom: 30px;
+  }
+
+  .container-map-description p {
+    font-size: 1.8rem;
+  }
+
+  .german-map img {
+    width: 100%;
+  }
+
+  .pin {
+    width: 12px;
+    height: 12px;
+  }
+
+  .pin span {
+    font-size: 0.75rem;
+    padding: 5px 8px;
+    bottom: 20px;
+  }
+
+  .pin::before {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+
+@media (max-width: 360px) {
+  body {
+    grid-template-rows: 250px auto auto;
+  }
+
+  .section-contact {
+    padding: 30px 10px;
+  }
+
+  .container-contact-intro h1 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+
+  .container-contact-intro p {
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+  }
+
+  .contact-info-item {
+    padding: 12px;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .contact-info-icon {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 10px;
+  }
+
+  .contact-info-icon i {
+    font-size: 20px;
+  }
+
+  .contact-info-content {
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .contact-info-content h4 {
+    font-size: 1rem;
+  }
+
+  .contact-info-content p {
+    font-size: 0.85rem;
+  }
+
+  .contact-form {
+    padding: 20px 15px;
+  }
+
+  .contact-form h2 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+  }
+
+  .contact-form .input-box input,
+  .contact-form .input-box textarea {
+    font-size: 0.9rem;
+  }
+
+  .contact-form .input-box span {
+    font-size: 0.9rem;
+  }
+
+  .contact-form .input-box input[type="submit"] {
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+
+  .section-map {
+    padding: 30px 10px;
+  }
+
+  .container-map-intro h2 {
+    font-size: 1.5rem;
+  }
+
+  .container-map-description h2 {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+  }
+
+  .container-map-description p {
+    font-size: 1.5rem;
+  }
+
+  .pin {
+    width: 10px;
+    height: 10px;
+  }
+
+  .pin span {
+    font-size: 0.7rem;
+    padding: 4px 6px;
+    bottom: 18px;
+  }
+
+  .pin::before {
+    width: 18px;
+    height: 18px;
+  }
+
+  .pin:hover {
+    transform: scale(1.3);
+  }
+}

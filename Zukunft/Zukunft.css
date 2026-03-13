@@ -1,0 +1,440 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+
+:root {
+    /* Allgemeine Primär Farben - Dark Mode als Default */
+    --primaryColor: #00e5ff;           
+    --primaryDark: #00bcd4;            
+    --primaryLight: #93c5fd;          
+    
+    --textPrimary: #f5f5f5;            
+    --backgroundLight: #0a0a0f;        
+    --backgroundWhite: #1a1a1f;        
+    
+    /* Akzentfarben */
+    --accentColor: #34d399;            
+    --borderColor: #333333;           
+    
+    /* Schatten */
+    --shadowSm: 0 1px 2px 0 rgba(255, 255, 255, 0.05);
+    --shadowMd: 0 4px 6px -1px rgba(255, 255, 255, 0.1);
+    --shadowLg: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
+    
+    /* Maximale Breite */
+    --maxWidth: 1200px;
+
+    /* fonts */
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Light Mode - aktiviert durch Toggle im Header */
+header:has(input#toggle-button:checked) ~ main {
+  --primaryColor: #1e40af;
+  --primaryDark: #1e3a8a;
+  --primaryLight: #3b82f6;
+  --accentColor: #10b981;
+  --textPrimary: #1f2937;
+  --backgroundLight: #f9fafb;
+  --backgroundWhite: #ffffff;
+  --borderColor: #e5e7eb;
+  --shadowSm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadowMd: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadowLg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Light Mode für Body */
+body:has(header input#toggle-button:checked) {
+  --primaryColor: #1e40af;
+  --textPrimary: #1f2937;
+  --backgroundLight: #f9fafb;
+  --backgroundWhite: #ffffff;
+}
+
+/* allgemeine Einstellungen, welche grundsätzlich für alle Elemente gelten */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* HTML Grundeinstellungen smoothes scrollen (Button) */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--textPrimary);
+    background-color: var(--backgroundLight);
+    line-height: 1.6;
+}
+
+/* Soll 100% des Views einnehmen*/
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Hintergrundbild mit vollständiger Abdeckung */
+.hero__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+/* Gradient-Overlay für Textkontrast */
+.hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 100%);
+    z-index: 1;
+}
+
+/* Zentrierter Content über dem Bild */
+.hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: var(--maxWidth);
+    padding: 0 2rem;
+    margin: 0 auto;
+    color: white;
+}
+
+.hero__subtitle {
+    font-size: clamp(0.875rem, 1.5vw, 1rem);
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--accentColor);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.hero__title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    max-width: 20ch;
+}
+
+.hero__description {
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    max-width: 50ch;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.hero__button {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: var(--primaryColor);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadowLg);
+}
+
+.hero__button:hover {
+    background-color: var(--primaryDark);
+    transform: translateY(-2px);
+    box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.2);
+}
+
+
+.main-content {
+    background-color: var(--backgroundWhite);
+}
+
+.container {
+    max-width: var(--maxWidth);
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    text-align: center;
+    color: var(--textPrimary);
+    margin-bottom: 3rem;
+}
+
+
+.visionen {
+    padding: 5rem 0;
+    background-color: var(--backgroundLight);
+}
+
+/* Vertikales Layout für Akkordeon-Elemente */
+.accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Einzelnes Akkordeon-Item mit Hover-Effekt */
+.accordion__item {
+    background-color: var(--backgroundWhite);
+    border: 1px solid var(--borderColor);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadowSm);
+}
+
+
+.accordion__item:hover {
+    box-shadow: var(--shadowMd);
+    border-color: var(--primaryLight);
+}
+
+.accordion__header {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primaryColor);
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    padding-right: 2rem;
+    user-select: none;
+}
+
+/* Pfeil dreht sich beim Öffnen */
+.accordion__header::after {
+    content: "›";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-size: 1.5rem;
+    color: var(--primaryColor);
+    transition: transform 0.3s ease;
+}
+
+/* Geöffnetes Akkordeon: Pfeil nach unten */
+.accordion__item[open] .accordion__header::after {
+    transform: translateY(-50%) rotate(270deg);
+}
+
+/* Sanftes Einblenden des Akkordeon-Inhalts */
+.accordion__content {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--borderColor);
+    animation: fadeIn 0.3s ease;
+}
+
+.accordion__content p {
+    color: var(--textPrimary);
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+/* KeyFrame für FadeIn des Akkordeon Inhaltes */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+.features {
+    padding: 5rem 0;
+    background-color: var(--backgroundLight);
+}
+
+/* Responsive Grid mit automatischer Spaltenanpassung */
+.features__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Feature-Karte mit Hover-Animation */
+.features__item {
+    background-color: var(--backgroundWhite);
+    padding: 2rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--borderColor);
+    transition: all 0.3s ease;
+}
+
+/* Karte hebt sich bei Hover an */
+.features__item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadowLg);
+    border-color: var(--primaryLight);
+}
+
+.features__title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primaryColor);
+    margin-bottom: 1rem;
+}
+
+.features__description {
+    color: var(--textPrimary);
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* Responsive Design */
+/* Media Query bis 768 px */
+@media (max-width: 768px) {
+    .hero {
+        min-height: 500px;
+    }
+
+    .hero__content {
+        padding: 0 1.5rem;
+    }
+    
+    .hero__title {
+        font-size: 2rem;
+        margin-top: 80px;
+    }
+
+    .hero__subtitle {
+        font-size: 0.875rem;
+    }
+
+    .hero__description {
+        font-size: 1rem;
+    }
+    
+    .container {
+        padding: 0 1.5rem;
+    }
+    
+    .section-title {
+        font-size: 1.75rem;
+    }
+    
+    .visionen,
+    .features {
+        padding: 3rem 0;
+    }
+    
+    .features__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Media Query bis 480 px */
+@media (max-width: 480px) {
+    .hero {
+        min-height: 450px;
+    }
+
+    .hero__content {
+        padding: 0 1rem;
+    }
+
+    .hero__title {
+        font-size: 1.75rem;
+        margin-top: 100px;
+    }
+
+    .hero__subtitle {
+        font-size: 0.8rem;
+    }
+
+    .hero__description {
+        font-size: 0.95rem;
+    }
+
+    .hero__button {
+        padding: 0.875rem 1.75rem;
+        font-size: 0.95rem;
+    }
+
+    .container {
+        padding: 0 1rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .visionen,
+    .features {
+        padding: 2rem 0;
+    }
+
+    .accordion__item {
+        padding: 1.25rem;
+    }
+
+    .accordion__header {
+        font-size: 1.1rem;
+    }
+
+    .accordion__content p {
+        font-size: 0.95rem;
+    }
+
+    .features__item {
+        padding: 1.5rem;
+    }
+
+    .features__title {
+        font-size: 1.25rem;
+    }
+
+    .features__description {
+        font-size: 0.95rem;
+    }
+}
+
+
+/* Media Query bis 360 px */
+@media (max-width: 360px) {
+    .hero__title {
+        font-size: 1.5rem;
+        margin-top: 110px;
+    }
+
+    .hero__description {
+        font-size: 0.9rem;
+    }
+
+    .section-title {
+        font-size: 1.4rem;
+    }
+
+    .accordion__header {
+        font-size: 1rem;
+    }
+
+    .features__title {
+        font-size: 1.15rem;
+    }
+}

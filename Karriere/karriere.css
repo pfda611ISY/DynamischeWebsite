@@ -1,0 +1,508 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  /* Allgemeine Primär Farben - Dark Mode als Default */
+    --primaryColor: #00e5ff;           
+    --primaryDark: #00bcd4;            
+    --primaryLight: #93c5fd;
+
+    /* Textfarben: Primär als auch Akzenttextfarben für Hervorhebungen */
+    --textPrimary: #f5f5f5;            
+    --backgroundLight: #0a0a0f;        
+    --backgroundWhite: #1a1a1f;        
+    
+    /* Akzentfarben */
+    --accentColor: #34d399;            
+    --borderColor: #333333;           
+    
+    /* Schatten */
+    --shadowSm: 0 1px 2px 0 rgba(255, 255, 255, 0.05);
+    --shadowLg: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
+    
+    /* Maximale Breite */
+    --maxWidth: 1200px;
+
+    /* fonts */
+    font-family: 'Poppins', sans-serif;
+
+}
+
+/* Light Mode - aktiviert durch Toggle im Header */
+header:has(input#toggle-button:checked) ~ main {
+  --primaryColor: #1e40af;
+  --primaryDark: #1e3a8a;
+  --primaryLight: #3b82f6;
+  --accentColor: #10b981;
+  --textPrimary: #1f2937;
+  --backgroundLight: #f9fafb;
+  --backgroundWhite: #ffffff;
+  --borderColor: #e5e7eb;
+  --shadowSm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadowMd: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadowLg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Light Mode für Header */
+header:has(input#toggle-button:checked) {
+  background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+}
+
+/* Light Mode für Body */
+body:has(header input#toggle-button:checked) {
+  --primaryColor: #1e40af;
+  --textPrimary: #1f2937;
+  --backgroundLight: #f9fafb;
+  --backgroundWhite: #ffffff;
+}
+
+header:has(input#toggle-button:checked) .navbar {
+  background: rgba(255, 255, 255, 0.9);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.Trennlinie {
+  border: 0;
+  height: 3px;
+  background: var(--borderColor);
+  margin: 80px auto;
+  width: 90%;
+  box-shadow: var(--shadowSm);
+}
+
+
+/* Hauptinhalt KarriereSeite */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--backgroundLight);
+  color: var(--textPrimary);
+  line-height: 1.6;
+}
+
+main {
+  background-color: var(--backgroundLight);
+  min-height: 100vh;
+}
+
+.mainTitle {
+  font-size: 2.5rem;
+  margin-top: 150px;
+  text-align: center; /* Center Haupt Titel */
+}
+.mainTitle h1 {
+  display: inline-block;
+  position: relative;
+  margin: 0;
+  padding-top: 1rem;
+  color: var(--textPrimary);
+}
+
+/* Grid Container für "Karriere Kacheln" */
+.KarriereKacheln {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  max-width: var(--maxWidth); 
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+/* Erste Zeile: Bild links, Text rechts */
+.KarriereKachel:nth-child(1) {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.KarriereKachel:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Zweite Zeile: Bild rechts, Text links */
+.KarriereKachel:nth-child(3) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.KarriereKachel:nth-child(4) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* Dritte Zeile: Bild links, Text rechts */
+.KarriereKachel:nth-child(5) {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.KarriereKachel:nth-child(6) {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+/* Vierte Zeile: Bild rechts, Text links */
+.KarriereKachel:nth-child(7) {
+  grid-column: 2;
+  grid-row: 4;
+}
+
+.KarriereKachel:nth-child(8) {
+  grid-column: 1;
+  grid-row: 4;
+}
+
+/* Eine "Kachel" nimmt gesamte Spalte ein */
+.KarriereKachel {
+  border-radius: 12px;
+  min-height: 300px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+
+
+/* Text-Kacheln (2 und 3) */
+.KarriereKachel.textKachel {
+  background: var(--backgroundWhite);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: var(--shadowSm);
+}
+
+/* Hover-Effekt für ganze Kachel */
+.KarriereKachel:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px var(--shadowSm);
+}
+
+
+.bildKachel .KarriereBild {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Karriere Text bewegt sich nur innerhalb der Kachel */
+.textKachel .KarriereText {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+/* Karriere Bilder (füllen gesamte Kachel) */
+.bildKachel .KarriereBild img {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+}
+
+/* Überschriften des Karriere Text */
+.KarriereText h3 {
+  font-size: 30px;
+  color: var(--primaryColor);
+  margin: 0 0 10px 0; 
+  font-weight: 700;
+}
+
+/* Inhalt Karriere Text */
+.KarriereText p {
+  font-size: 20px;
+  color: var(--textPrimary);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Benefits Sektion */
+.Benefits  {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 0 20px 60px;
+  min-height: 200px;
+  min-width: 250px;
+}
+
+/* Benefits Überschrift */
+.Benefits h2{
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 60px;
+  margin-top: 60px;
+  color: var(--textPrimary);
+  font-weight: 700;
+}
+
+.BenefitList{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Max 3 Spalten */
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* Einzelne Benefit Kachel */
+.BenefitItem{
+  background: var(--backgroundWhite);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: flex-start;
+  min-height: 200px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: var(--shadowSm);
+}
+
+.BenefitItem h3{
+  margin: 0;
+  color: var(--textPrimary);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.BenefitItem p{
+  margin: 0;
+  color: var(--textPrimary);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+/* Icons */
+.BenefitIcon{
+  width: 40px;
+  height: 40px;
+  display: inline-block;
+  margin-bottom: 0.6rem;
+}
+
+.BenefitIcon img{
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+
+/* Hover Effekt Benefit Kachel */
+.BenefitItem:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--primaryColor) 0px 4px 15px -2px;
+}
+
+
+
+/* Media Query bis 768 px */
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .mainTitle {
+    padding: 2rem 1.5rem;
+    font-size: 2rem;
+    margin-top: 150px;
+  }
+
+  .mainTitle h1 {
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+  }
+
+  .KarriereKacheln {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 0 1.5rem;
+    margin: 40px auto;
+  }
+  
+  .KarriereKachel {
+    flex-direction: column !important;
+    min-height: 300px;
+    text-align: center;
+  }
+  
+  .KarriereText {
+    text-align: center;
+    padding: 0;
+  }
+
+  .KarriereText h3 {
+    font-size: 24px;
+  }
+
+  .KarriereText p {
+    font-size: 18px;
+  }
+  
+  .KarriereBild {
+    margin-bottom: 15px;
+  }
+
+  .Trennlinie {
+    margin: 50px auto;
+  }
+
+  .Benefits {
+    padding: 0 1.5rem 40px;
+    margin: 40px auto;
+  }
+
+  .Benefits h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    margin-top: 40px;
+  }
+
+  .BenefitList {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .BenefitItem {
+    min-height: 120px;
+    padding: 1.5rem;
+  }
+}
+
+
+
+/* Media Query bis 480 px */
+@media (max-width: 480px) {
+  .mainTitle {
+    padding: 1.5rem 1rem;
+    font-size: 1.75rem;
+    margin-top: 160px;
+  }
+
+  .mainTitle h1 {
+    font-size: clamp(1.5rem, 8vw, 2rem);
+    padding-top: 2rem;
+  }
+
+  .KarriereKacheln {
+    gap: 20px;
+    padding: 0 1rem;
+    margin: 30px auto;
+  }
+
+  .KarriereKachel {
+    min-height: 250px;
+  }
+
+  .KarriereText h3 {
+    font-size: 20px;
+  }
+
+  .KarriereText p {
+    font-size: 16px;
+  }
+
+  .textKachel {
+    padding: 20px;
+  }
+
+  .Trennlinie {
+    margin: 40px auto;
+  }
+
+  .Benefits {
+    padding: 0 1rem 30px;
+    margin: 30px auto;
+  }
+
+  .Benefits h2 {
+    font-size: 1.75rem;
+    margin-bottom: 30px;
+    margin-top: 30px;
+  }
+
+  .BenefitList {
+    gap: 16px;
+  }
+
+  .BenefitItem {
+    min-height: 100px;
+    padding: 1.25rem;
+  }
+
+  .BenefitItem h3 {
+    font-size: 1rem;
+  }
+
+  .BenefitItem p {
+    font-size: 0.875rem;
+  }
+
+  .BenefitIcon {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+
+/* Media Query bis 360 px */
+
+@media (max-width: 360px) {
+  .mainTitle {
+    margin-top: 170px;
+    font-size: 1.6rem;
+  }
+
+  .mainTitle h1 {
+    font-size: 1.5rem;
+  }
+
+  .KarriereText h3 {
+    font-size: 18px;
+  }
+
+  .KarriereText p {
+    font-size: 15px;
+  }
+
+  .Benefits h2 {
+    font-size: 1.6rem;
+  }
+
+  .BenefitItem h3 {
+    font-size: 0.95rem;
+  }
+}
+
+
+
+/* Mittelgroße Bildschirme (481px - 1000px) - Grid auf 1 Spalte für korrekte Reihenfolge */
+@media (max-width: 1000px) {
+  .KarriereKacheln {
+    grid-template-columns: 1fr;
+  }
+/* Alle Kacheln zurück in normale Reihenfolge */
+  .KarriereKachel:nth-child(1),
+  .KarriereKachel:nth-child(2),
+  .KarriereKachel:nth-child(3),
+  .KarriereKachel:nth-child(4),
+  .KarriereKachel:nth-child(5),
+  .KarriereKachel:nth-child(6),
+  .KarriereKachel:nth-child(7),
+  .KarriereKachel:nth-child(8) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  
+}
+
+/* Mittelgroße Bildschirme (481px - 768px) - Optimierungen */
+@media (min-width: 481px) and (max-width: 768px) {
+  .BenefitList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+

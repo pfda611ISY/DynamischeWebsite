@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | TECK Company</title>
+  <link rel="stylesheet" href="LandingPage/styles.css">
+  <link rel="stylesheet" href="header/header.css">
+  <link rel="stylesheet" href="footer/footer.css">
+  
+
+</head>
+
+<body>
+  
+  <!-- Header / Hero Section https://media.istockphoto.com/id/865939798/de/video/kreisf%C3%B6rmige-drehung-polygonalen-gehirnform-einer-k%C3%BCnstlichen-intelligenz-mit-leuchtenden.mp4?s=mp4-640x640-is&k=20&c=QYQQxLX3tm0Hid7V30-MALKRC3_luJtXzCtSb0Fm3ck=-->
+  <header class="hero" >
+    <video autoplay muted loop playsinline class="hero-video">
+      <source src="LandingPage/mainbg.mp4" type="video/mp4" aria-hidden="true">
+      <!--Wasserzeichen durch komprimieren der Video-Datei entstanden
+          Video ohne Wasserzeichen siehe Webserver(168.119.224.179)-->
+      Dein Browser unterstützt das Video-Tag nicht.
+    </video>
+
+    <nav class="navbar" role="navigation" >
+      <div class="logo"><a href = "#">TECK</a>
+         <div class="toggle-wrapper" role="checkbox" aria-checked="false">
+         <input type="checkbox" id="toggle-button">
+        <label class="toggle" for="toggle-button"></label>
+      </div>
+      </div>
+      <div class="headright">                          
+      <button id = "headerbut" aria-expanded = "false" aria-pressed="false" ><img src="LandingPage/headerbuttonicon.png" alt="Buttonmenueicon" ></button>
+      <ul class="nav-links">
+          <li><a href="index.html" class="active" aria-current="page" >Home</a></li>
+          <li><a href="UnsereLeistungen/UnsereLeistungen.html" >Unsere Leistungen</a></li>
+          <li><a href="UnsereKunden/Kunden.html" >Unsere Kunden</a></li>
+          <li><a href="Zukunft/Zukunft.html" >Zukunft & Visionen</a></li>
+          <li><a href="UeberUns/ueberuns.html" >Über Uns</a></li>
+          <li><a href="Shop/index.html" >Shop</a></li>
+          <li><a href="Karriere/karriere.html">Karriere</a></li>
+          <li><a href="Kontakt/kontakt.html" >Kontakt</a></li>
+      </ul>
+      <aside id="sidebar" role="navigation" >
+           <ul>
+          <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+          <li><a href="UnsereLeistungen/UnsereLeistungen.html"  >Unsere Leistungen</a></li>
+          <li><a href="UnsereKunden/Kunden.html" >Unsere Kunden</a></li>
+          <li><a href="Zukunft/Zukunft.html">Zukunft & Visionen</a></li>
+          <li><a href="UeberUns/ueberuns.html" >Über Uns</a></li>
+          <li><a href="Shop/index.html" >Shop</a></li>
+          <li><a href="Karriere/karriere.html" >Karriere</a></li>
+          <li><a href="Kontakt/kontakt.html">Kontakt</a></li>
+            </ul>
+       </aside>
+      </div>
+      
+    </nav>
+    <div class = "warning"><p>Diese Website wurde ausschließlich im Rahmen eines Uni-Projekts der DHBW Heidenheim erstellt und stellt kein echtes Unternehmen dar.</p></div>
+    <div class="apple-text">                                                                    
+    <div class="hero-content">
+      <h1>  More Freedom and Choice <br> TECK Co.  </h1>
+      <p>We turn ideas into digital reality – powered by innovation and design.</p>
+      <a href="#pagecards" role="button"><button class="btn-herocontent">Entdecke mehr</button></a>                     
+    </div>
+    </div>
+  </header>
+  
+  <!-- Main Content -->
+  <main>
+   <div class="intro" id="home" >
+    <div id = "introfixed">                                                                              
+      <section class="introfixed2">
+        <h2 class = "autorotate" >The TECK Company</h2>
+        <p class = "autorotate">Teck liefert moderne Technologielösungen, die Ihr Unternehmen schneller,
+           smarter und zukunftssicher machen. Mit den digitalen Dienstleistungen von Teck optimieren Sie Prozesse, 
+           steigern Effizienz und schaffen nachhaltigen Wettbewerbsvorteil.</p>
+        <a href="UeberUns/ueberuns.html"><button class="btn-introdiv autorotate">Besuchen Sie uns</button></a>  
+      </section>
+    </div>
+  </div>
+
+    <!-- Features Section -->
+   <div class = "pagecarddivfixed">
+    <div class = "pagecarddiv " id = "pagecards">  
+
+       <!-- first box -->
+     <div class = "box1 autorotate">
+       <p id = "box1h">Unsere Leistungen</p>                                                                   
+      <p>Digitalisieren, <br> optimieren, <br>automatisieren –  <br>für ein smarteres Unternehmen. </p>
+      <div id = "buttonpart1">
+      <a href="UnsereLeistungen/UnsereLeistungen.html"><button id = "box1tecbtn">Ihre Technologie</button></a> 
+      <a href="UnsereLeistungen/UnsereLeistungen.html"><button id = "box1expbtn">Unsere Expertise</button></a>   
+      </div>
+     </div>
+  
+
+     <!-- second box -->
+     <div class = "box2 autorotate">
+      <div class ="leftsidebox2">
+        <p id = "box2h">Die Karriere bei TECK</p>                                                          
+       <p>Entdecken, wachsen, <br>erfolgreich werden – starte <br>deine Karriere bei uns.</p>
+       <div class = "buttonbox2">
+       <a href="Karriere/karriere.html" ><button id = "box2infobtn">weitere Infos</button></a>           
+        <a href="Karriere/karriere.html" ><button id = "box2testbtn">Kostenlos Testen</button></a>           
+       </div>
+      </div>
+      <img src="./LandingPage/karriere.png" alt="studierendenbild">
+     </div>
+
+     <!-- third box -->
+    
+     <div class = "box3 autorotate">
+      <div class = "textbox3">
+        <p id = "box3h">Kontaktieren Sie uns</p>
+       <p>Deutschlandweit <br> in unseren drei Filialen</p>
+      <a href="Kontakt/kontakt.html" id = "a1box3"> <button id = "box3standortbtn">Unsere Standorte</button></a>  
+       <a href="Kontakt/kontakt.html" id = "a2box3"><button id = "boxkntbtn">Zum Kontakt</button></a>       
+      </div>
+       <a class = "kartenlink" href="Kontakt/kontakt.html">
+      <img src="Kontakt/Deutschland-Karte.png" alt="Teckstandortkarte"> 
+       </a>
+     </div>
+    
+     <!-- fourth box -->
+     <div class = "box4  autorotate">
+      <div class = "textbox4">
+      <div class="head">Unser Shop</div>                                                          
+      <p class = "winterangebot">Unser Weihnachtsangebot</p>
+      <p class = "zielgruppe">Für Einzelunternehmer: </p>
+      <p class = "oldprice"><s> bereits ab 100€</s></p>
+      <p class = "offer">bereits ab 50€ </p>
+      <a href="Shop/index.html"> <button id = "box4angebotbtn">Zu den Angeboten</button></a>                
+       <a href="Shop/index.html"><button id = "box4kundenbtn">Unsere Kunden</button></a>                     
+       </div>
+     </div>
+
+     <!-- fifth box -->
+     <div class = "box5  autorotate">
+      <p id = "box5h"> Unsere Kunden</p>
+       <p>Beraten, begleiten <br> und begeistern <br>alles für die Zufriedenheit  <br> unserer Kunden.</p>
+       <div class="buttonbox5">
+       <a href="UnsereKunden/Kunden.html"><button id = "box5refbtn">Referenzkunden</button></a>         
+       <a href="UnsereKunden/Kunden.html"><button id = "box5infobtn">weitere Infos</button></a>        
+       </div>
+     </div>
+
+     <!-- sixth box -->
+     <div class = "box6 autorotate">
+      <div class = "textbox6">
+         <p> ZUKUNFT & VISIONEN </p>
+       <p id = "box6h" >Unsere Vision für die  <br> Zukunft </p>
+       <a href="Zukunft/Zukunft.html"><button id = "box6infobtn">weitere Informationen </button></a>    
+      </div>
+     </div>
+    </div>
+   </div>
+
+
+ <div class = "undermulti">
+   <a href="Shop/index.html"><button id = "zumshop">Zum Shop</button></a>                         
+   <p id = "undermultip1">Starte durch mit unserem rund um die Uhr erreichbaren Team</p>
+   <p id = "undermultip2">Sie können Beispielsweise erst einmal mit einem bestimmten Programm beginnen.
+                          Oder sämtliche Programme von TECKCo Pro zum Vorteilspreis buchen.</p>
+   <ul>
+    <li><a>Einzelperson</a></li>
+    <li>Unser Team</li>
+    <li>Karriere</li>
+   </ul>
+ </div>
+ <hr>
+ 
+   <section class="team">                                                                     
+     <a href="UeberUns/ueberuns.html"><h2>Unser Team</h2></a>
+     <div class="teamohneh">
+   <div class="kompetenzdiv">                                                          
+    <div class="formen">
+    <div class="circle autorotate"></div>
+    <hr class="vertikalline autorotate">
+    <div class="circle autorotate "></div>
+    <hr class="vertikalline autorotate">                                 
+    <div class="circle autorotate"></div>
+    <hr class="vertikalline autorotate">
+    <div class="circle autorotate"></div>
+    <hr class="vertikalline autorotate">
+    <div class="circle autorotate"></div>
+    <hr class="vertikalline autorotate">
+    <div class="circle autorotate"></div>
+    </div>
+    <div class="formentext">
+    <div class="circletextdiv autorotate">
+    <p class="circletext autorotate">Empathie</p>
+    </div>
+     <div class="circletextdiv autorotate">
+      <p  class="circletext autorotate">Entschlossenheit</p>
+    </div>
+     <div class="circletextdiv autorotate">
+      <p  class="circletext autorotate">Integrität</p>
+    </div>
+     <div class="circletextdiv autorotate">
+      <p  class="circletext autorotate">Kommunikationsstärke</p>
+    </div>
+     <div class="circletextdiv autorotate">
+      <p  class="circletext autorotate">Vertrauenswürdigkeit</p>
+    </div>
+     <div class="circletextdiv autorotate">
+      <p  class="circletext autorotate">Inspiration</p>
+    </div>
+    </div>
+   </div>
+  <div class="teamcards"> 
+    <div class="team-member">
+      <div class="avatar">JB</div>
+      <h3>Jonas Baumann</h3>
+      <p>CEO</p>
+    </div>
+    <div class="team-member">
+      <div class="avatar">FM</div>
+      <h3>Felix Mayr</h3>
+      <p>Lead Developer</p>
+    </div>
+  <div class="team-member">
+      <div class="avatar">NM</div>
+      <h3>Niclas Merkel</h3>
+      <p>CFO</p>
+    </div>
+  </div>
+  </div>
+ </section>
+ <hr>
+ <div class="usp2">
+ <div class="usp">
+  <div class = "uspcontent">
+  <p id = "h1usp">-- Folgen Sie uns online --</p> 
+  <p  id = "h2usp">Die News der Woche </p>
+  <p id = "h3usp">
+    Die folgenden Nachrichten stehen für Sie bereit und lassen sich per Klick öffnen. <br>
+    Sollten Fragen aufkommen so wenden Sie sich gern direkt an unsere Kontakt Website.
+  </p>
+ </div>
+  <details class="usp-item autorotate" >
+    <summary>
+      <strong>SAP S/4HANA Migration erfolgreich abgeschlossen</strong>
+      <span>Neuer Meilenstein für unseren Kunden.</span>
+    </summary>
+    <div class="extra">
+      <p>Unser Team hat die Migration eines internationalen Unternehmens auf SAP S/4HANA erfolgreich umgesetzt.
+         Die Umstellung erfolgte nahtlos, ohne Betriebsunterbrechungen. 
+         Dadurch konnte die Effizienz der Geschäftsprozesse erheblich gesteigert werden.</p>
+    </div>
+  </details>
+<details class="usp-item autorotate" >
+    <summary>
+      <strong>Cloud-basierte SAP-Lösungen im Fokus</strong>
+      <span>Flexibilität und Skalierbarkeit für Ihr Unternehmen</span>
+    </summary>
+    <div class="extra">
+      <p>Immer mehr Unternehmen setzen auf cloudbasierte SAP-Systeme. 
+         Wir unterstützen unsere Kunden bei der Implementierung und Optimierung von Cloud-Lösungen.
+         So lassen sich Ressourcen effizienter nutzen und Prozesse beschleunigen.</p>
+    </div>
+  </details>
+  <details class="usp-item autorotate" >
+    <summary>
+      <strong>Neues SAP Analytics Modul verfügbar</strong>
+      <span>Datenanalyse noch einfacher gemacht</span>
+    </summary>
+    <div class="extra">
+      <p>Mit dem neuesten SAP Analytics Modul können Unternehmen große Datenmengen schneller auswerten.
+         Unsere Experten zeigen, wie sich Kennzahlen in Echtzeit überwachen lassen. 
+        Das sorgt für fundierte Entscheidungen und mehr Transparenz.</p>
+    </div>
+  </details>
+  <details class="usp-item autorotate">
+    <summary>
+      <strong>Sicherheits-Update für SAP-Systeme veröffentlicht</strong>
+      <span>Schutz vor Cyber-Bedrohungen</span>
+    </summary>
+    <div class="extra">
+      <p>Ein neues Sicherheits-Update schützt SAP-Systeme vor aktuellen Bedrohungen. 
+        Wir unterstützen unsere Kunden bei der Installation und Überprüfung der Systeme. 
+        So bleibt Ihr Unternehmen auf der sicheren Seite.</p>
+    </div>
+  </details>
+
+  <details class="usp-item autorotate">
+    <summary>
+      <strong>Nachhaltigkeit in der IT mit SAP-Lösungen</strong>
+      <span>Umweltbewusst und effizient arbeiten</span>
+    </summary>
+    <div class="extra">
+      <p>SAP unterstützt Unternehmen bei nachhaltigen Geschäftsprozessen. 
+         Wir zeigen, wie Reporting- und Controlling-Tools helfen, CO₂-Emissionen zu reduzieren.
+         Nachhaltigkeit und Effizienz gehen Hand in Hand.</p>
+    </div>
+  </details>
+  <details class="usp-item autorotate">
+    <summary>
+      <strong>SAP-Schulung für Ihre Mitarbeiter gestartet</strong>
+      <span>Kompetenzen gezielt ausbauen</span>
+    </summary>
+    <div class="extra">
+      <p>Unser neuestes Schulungsprogramm vermittelt praxisnahes SAP-Wissen.
+         Mitarbeiter lernen direkt an realen Szenarien, wie sie Prozesse optimieren. 
+        Das steigert die Effizienz und reduziert Fehler im Tagesgeschäft.</p>
+    </div>
+   </details>
+  </div>
+ </div>
+</main>
+
+  <!-- Footer -->
+   <div class = "footer2">
+  <footer>
+  <div class="footer-container">
+    <div class="footer-column">
+      <img id = "footerbild" src = "./LandingPage/logo2.png"/>
+      <h3>TECK Company</h3>
+      <p>Kontaktieren Sie uns - wir helfen Ihnen, die passende Lösung zu finden.</p>
+      
+    </div>
+
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="UnsereLeistungen/UnsereLeistungen.html" >Unsere Leistungen</a></li>
+        <li><a href="UnsereKunden/Kunden.html">Unsere Kunden</a></li>
+        <li><a href="Zukunft/Zukunft.html">Zukunft & Visionen</a></li>
+         <li><a href="UeberUns/ueberuns.html">Über Uns</a></li>
+        <li><a href="Shop/index.html">Shop</a></li>
+        <li><a href="Karriere/karriere.html">Karriere</a></li>
+        <li><a href="Kontakt/kontakt.html">Kontakt</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="Kontakt/kontakt.html">Kontakt</a></li>
+        <li><a href="#docs">Dokumentation</a></li>
+        <li><a href="#zubehoer">Zubehör</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Follow us</h3>
+      <div class="social-icons">
+        <a href="#"><img src="LandingPage/facebookicon.png" alt="Facebook"></a> 
+        <a href="#"><img src="LandingPage/twittericon.png" alt="Twitter"></a> 
+        <a href="#"><img src="LandingPage/instaicon.png" alt="Instagram"></a> 
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 TECK Company. Alle Rechte vorbehalten.</p>
+  </div>
+</footer>
+</div>
+<script src="index.js"></script>
+</body>
+</html>

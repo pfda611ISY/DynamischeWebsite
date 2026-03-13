@@ -1,0 +1,217 @@
+:root {
+  --primary: #00e5ff;
+  --secondary: #007bff;
+  --darkwhite: black ; 
+  --whitedark: white ; 
+  --white: white ; 
+  --dark: black ; 
+  --glass: rgba(255, 255, 255, 0.1);
+  --transition: 0.3s ease; 
+  --headerbsh: rgba(0, 229, 255, 0.3) ; 
+  --headerbshh: rgba(0, 229, 255, 0.6) ; 
+}
+header:has(input#toggle-button:checked) {
+   --primary: #2f4eb6;
+  --secondary: #011b50;
+    --headerbsh: rgba(5, 65, 156, 0.3) ; 
+  --headerbshh: rgba(0, 157, 255, 0.6) ; 
+  --darkwhite: rgb(189, 186, 186) ; 
+  --whitedark: black ; 
+}
+
+/* ============================================================
+   1. HEADER
+   ============================================================ */
+.warning {
+  position: absolute;
+  top: 90px;
+  width: 100%;
+  background-color: rgb(194, 1, 1);
+  color: white;
+  text-align: center;
+  padding: 10px 0;
+  z-index: 3 ;
+}
+
+.navbar {
+   position: fixed;
+  top: 0 ;
+  width: 100%;
+  padding: 1px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  z-index: 10;
+  height: 90px;
+   font-family: 'Segoe UI', Arial, sans-serif;
+}
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  gap: 20px;
+  display: flex;
+}
+.logo a{
+  color: var(--primary);
+  text-decoration: none; 
+}
+.toggle-wrapper {
+  display: flex;
+  align-items: center;
+}
+.toggle-wrapper input[type="checkbox"] {
+  display: none;
+}
+.toggle {
+  position: relative;
+  width: 70px;
+  height: 30px;
+  background: linear-gradient(90deg, var(--secondary), var(--primary) );
+  border-radius: 30px;
+  cursor: pointer;
+}
+/* Der Kreis */
+.toggle::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  background: var(--white);
+  border-radius: 50%;
+  transition: transform 0.4s;
+}
+/* Dark/- Whitemode */
+.toggle::after {
+  content: 'AUS';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  color: var(--white);
+  font-weight: bold;
+}
+/* Ist Checked */
+input[type="checkbox"]:checked + .toggle {
+  background: linear-gradient(90deg, #1100ff , var(--dark) );
+}
+input[type="checkbox"]:checked + .toggle::before {
+  transform: translateX(40px);
+}
+input[type="checkbox"]:checked + .toggle::after {
+  content: 'AN';
+  left: 10px;
+  right: auto;
+}
+.headright{
+  height: 100% ;
+  width: auto ;
+  display: flex;
+  justify-content: end;
+  align-items: center;
+}
+#headerbut{
+  height: 60px;
+  width: 60px;
+  padding: 0;  
+  position: absolute;
+  display: none;
+  background-color: rgba(255, 255, 255, 1) ;
+  border-radius: 40px;
+  margin: 0 30px 0 0;
+}
+#headerbut img{
+  height: 100%;
+  width: 100%;
+}
+/* Navigation List */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  font-size: 18px;
+  margin: 0 10px 0 auto ;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover::after, .nav-links a.active::after {
+  width: 100%;
+}
+.nav-links a {
+ color: var(--whitedark) ; 
+  text-decoration: none;
+  transition: color var(--transition);
+  position: relative;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--primary);
+}
+#sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  right: -100%; /* außerhalb des Bildschirms */
+  width: 250px;
+  height: 100vh;
+  text-align: center;
+  background-color: black;
+  transition: right 0.3s ease;
+  z-index: 101;
+  padding-top: 30px; /* Höhe der Navbar */
+}
+#sidebar.active {
+  right: 0;
+}
+#sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#sidebar ul li {
+  padding: 15px 20px;
+}
+#sidebar ul li a {
+  color: var(--white);
+  text-decoration: none;
+  display: block;
+}
+#sidebar ul li:hover {
+  background-color: var(--primary);
+}
+@media(max-width: 700px){
+.navbar {
+  padding: 1px 20px;
+}
+#sidebar {
+  width: 180px;
+}
+}
+@media(max-width: 1230px) {
+  /* Die letzten 5 Links ausblenden */
+  .nav-links  {
+    display: none;
+  }
+  #headerbut{
+  display: block ; 
+  height: 40px;
+  width: 40px; 
+  padding: 0;
+  border: none;
+ }
+ .headright:hover #sidebar {
+  right: 0;        /* reinkommen */
+}
+}

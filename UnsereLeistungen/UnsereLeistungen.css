@@ -1,0 +1,476 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+
+:root {
+  /* Allgemeine Primär Farben - Dark Mode als Default */
+    --primaryColor: #00e5ff;           
+    --primaryDark: #00bcd4;            
+    --primaryLight: #93c5fd;          
+
+    /* Textfarben: Primär als auch Akzenttextfarben für Hervorhebungen */
+    --textPrimary: #f5f5f5;            
+    --backgroundLight: #0a0a0f;        
+    --backgroundWhite: #1a1a1f;        
+    
+    /* Akzentfarben */
+    --accentColor: #34d399;            
+    --borderColor: #333333;           
+    
+    /* Schatten */
+    --shadowSm: 0 1px 2px 0 rgba(255, 255, 255, 0.05);
+    --shadowLg: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
+    
+    /* Maximale Breite */
+    --maxWidth: 1200px;
+
+    /* fonts */
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Light Mode - aktiviert durch Toggle im Header */
+header:has(input#toggle-button:checked) ~ main {
+  --primaryColor: #1e40af;
+  --primaryLight: #3b82f6;
+  --accentColor: #10b981;
+  --textPrimary: #1f2937;
+  --backgroundLight: #f9fafb;
+  --backgroundWhite: #ffffff;
+  --borderColor: #e5e7eb;
+  --shadowSm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadowMd: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadowLg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --primaryDark: #1e3a8a;
+}
+
+/* Light Mode für Body */
+body:has(header input#toggle-button:checked) {
+  --primaryColor: #1e40af;
+  --textPrimary: #1f2937;
+  --backgroundLight: #f9fafb;
+  --backgroundWhite: #ffffff;
+}
+
+
+
+/* allgemeine Einstellungen, welche grundsätzlich für alle Elemente gelten */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* HTML Grundeinstellungen smoothes scrollen (Button) */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--textPrimary);
+    background-color: var(--backgroundLight);
+    line-height: 1.6;
+}
+
+/* MAIN */
+.ViewHero {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  background-color: var(--backgroundLight);
+  color: var(--textPrimary);
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 0;
+}
+
+/* Hero Content */
+.heroWrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: transparent;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+
+.mainTitle {
+  margin: 150px 24px 24px;
+  color: var(--textPrimary);
+  font-weight: 800;
+  line-height: 1.2;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.lead {
+  margin: 0 0 36px;
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  max-width: 70ch;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--textPrimary);
+  line-height: 1.7;
+}
+
+/* Button */
+.btn {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  border-radius: 0.5rem;
+  background: var(--primaryColor);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadowLg);
+}
+
+.btn:hover {
+  background: var(--primaryDark);
+  transform: translateY(-2px);
+  box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.2);
+}
+
+/* Main Content */
+.mainContent {
+  background-color: var(--backgroundLight);
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.sectionTitle {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 700;
+  text-align: center;
+  color: var(--textPrimary);
+  margin-bottom: 2rem;
+}
+
+/* Services Section - Fließtext-Layout */
+.services {
+  padding: 5rem 0;
+  background-color: var(--backgroundLight);
+}
+
+.servicesIntro {
+  max-width: 800px;
+  margin: 0 auto 4rem;
+  text-align: center;
+  font-size: 1.125rem;
+  color: var(--textPrimary);
+  line-height: 1.8;
+}
+
+/* Einzelne Service-Bereiche mit automatischer Zentrierung */
+.serviceSection {
+  margin-bottom: 5rem;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Letzter Service-Bereich ohne unteren Abstand */
+.serviceSection:last-child {
+  margin-bottom: 0;
+}
+
+/* Flex-Container für Service-Titel mit Nummer */
+.serviceHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--borderColor);
+}
+
+/* Große Nummerierung mit reduzierter Deckkraft */
+.serviceNumber {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--primaryLight);
+  opacity: 0.3;
+  line-height: 1;
+}
+
+.serviceMainTitle {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  color: var(--primaryColor);
+  margin: 0;
+}
+
+.serviceContent {
+  padding-left: 0;
+}
+
+.serviceText {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: var(--textPrimary);
+  margin-bottom: 2rem;
+}
+
+.serviceText strong {
+  color: var(--primaryColor);
+  font-weight: 600;
+}
+
+/* Flex-Container für Highlight-Tags mit automatischem Umbruch */
+.serviceHighlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* Diagonaler Farbverlauf von Hell nach Dunkel für visuellen Tiefeneffekt */
+.highlightTag {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, var(--primaryLight) 0%, var(--primaryColor) 100%);
+  color: white;
+  border-radius: 2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: transform 0.2s ease;
+}
+
+/* Leichtes Anheben bei Hover */
+
+.highlightTag:hover {
+  transform: translateY(-2px);
+}
+
+.serviceDetail {
+  margin-top: 2rem;
+  padding: 2rem;
+  background: var(--backgroundWhite);
+  border-left: 4px solid var(--accentColor);
+  border-radius: 0.5rem;
+}
+
+.serviceDetail h4 {
+  font-size: 1.25rem;
+  color: var(--textPrimary);
+  margin: 0 0 1rem 0;
+  font-weight: 600;
+}
+
+.serviceDetail p {
+  color: var(--textPrimary);
+  line-height: 1.7;
+  margin: 0;
+}
+
+
+.serviceDetailReverse {
+  margin-top: 2rem;
+  padding: 2rem;
+  background: var(--backgroundWhite);
+  border-right: 4px solid var(--accentColor);
+  border-radius: 0.5rem;
+}
+
+.serviceDetailReverse h4 {
+  font-size: 1.25rem;
+  color: var(--textPrimary);
+  margin: 0 0 1rem 0;
+  font-weight: 600;
+}
+
+.serviceDetailReverse p {
+  color: var(--textPrimary);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Horizontaler Verlauf für Trennlinie (transparent → sichtbar → transparent) */
+.serviceDivider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--borderColor), transparent);
+  margin: 4rem 0;
+}
+
+/* Responsive Design */
+/* Media Query bis 768 px */
+@media (max-width: 768px) {
+  .ViewHero {
+    min-height: 50vh;
+    padding: 2rem 0;
+  }
+
+  .heroWrapper {
+    padding: 1.5rem;
+  }
+
+  .mainTitle {
+    margin: 150px 20px 60px;
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
+  }
+
+  .lead {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    padding: 0 1rem;
+  }
+
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  .services {
+    padding: 3rem 0;
+  }
+
+  .servicesIntro {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+
+  .serviceSection {
+    margin-bottom: 3rem;
+  }
+
+  .serviceHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .serviceNumber {
+    font-size: 2rem;
+  }
+
+  .serviceMainTitle {
+    font-size: clamp(1.5rem, 5vw, 1.75rem);
+  }
+
+  .serviceText {
+    font-size: 1rem;
+  }
+
+  .serviceHighlights {
+    gap: 0.75rem;
+  }
+
+  .highlightTag {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .serviceDetail,
+  .serviceDetailReverse {
+    padding: 1.5rem;
+  }
+
+  .serviceDetail h4,
+  .serviceDetailReverse h4 {
+    font-size: 1.1rem;
+  }
+
+  .btn {
+    padding: 0.875rem 2rem;
+    font-size: 0.95rem;
+  }
+
+  .mainContent {
+    padding: 2rem 0;
+  }
+}
+
+/* Media Query bis 480 px */
+@media (max-width: 480px) {
+  .ViewHero {
+    padding: 1.5rem 0;
+  }
+
+  .mainTitle {
+    margin: 160px 10px 40px;
+    font-size: clamp(1.5rem, 8vw, 2rem);
+  }
+
+  .lead {
+    font-size: clamp(0.9rem, 4vw, 1.1rem);
+    margin-bottom: 24px;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .services {
+    padding: 2rem 0;
+  }
+
+  .serviceSection {
+    margin-bottom: 2.5rem;
+  }
+
+  .serviceHeader {
+    padding-bottom: 0.75rem;
+  }
+
+  .serviceNumber {
+    font-size: 1.5rem;
+  }
+
+  .serviceMainTitle {
+    font-size: clamp(1.25rem, 6vw, 1.5rem);
+  }
+
+  .serviceText {
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .highlightTag {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.7rem;
+  }
+
+  .serviceDetail,
+  .serviceDetailReverse {
+    padding: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .serviceDetail h4,
+  .serviceDetailReverse h4 {
+    font-size: 1rem;
+  }
+
+  .serviceDetail p,
+  .serviceDetailReverse p {
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Media Query bis 360 px */
+@media (max-width: 360px) {
+  .mainTitle {
+    margin: 170px 10px 30px;
+    font-size: 1.5rem;
+  }
+
+  .lead {
+    font-size: 0.9rem;
+  }
+
+  .serviceMainTitle {
+    font-size: 1.25rem;
+  }
+
+  .serviceText {
+    font-size: 0.9rem;
+  }
+}

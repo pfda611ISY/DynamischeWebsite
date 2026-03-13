@@ -1,0 +1,771 @@
+/* ============================================================
+   Datei: ueberuns.css
+   Beschreibung: Layout Über-Uns-Seite
+   ============================================================ */
+
+/* ==========================
+   Google Fonts
+   ========================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+/* ============================================================
+   CSS-Variablen – Dark Mode (Standard) – Türkis
+   ============================================================ */
+:root {
+  --primary: #00e5ff;
+
+  --bg-main: #0a0a0f;
+  --bg-card: rgba(255, 255, 255, 0.05);
+
+  --text-primary: #f5f5f5;
+  --text-secondary: #b0b0b0;
+
+  --glow: rgba(0, 229, 255, 0.5);
+  --shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+
+  --transition: 0.4s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ============================================================
+   CSS-Variablen – Light Mode – Blau
+   ============================================================ */
+body:has(input#toggle-button:checked) {
+  --primary: #1e40af;
+
+  --bg-main: #f9fafb;
+  --bg-card: #ffffff;
+
+  --text-primary: #1f2937;
+  --text-secondary: #555555;
+
+  --glow: rgba(30, 64, 175, 0.4);
+  --shadow: 0 0 10px rgba(30, 64, 175, 0.3);
+
+}
+
+/* ============================================================
+   Reset & Grundlegende Einstellungen
+   ============================================================ */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+li {
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   Layout – Body & Main
+   ============================================================ */
+body {
+  background: var(--bg-main);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  display: grid;
+  grid-template-areas: "header" "main";
+  grid-template-rows: 400px auto auto;
+  min-height: 100vh;
+  transition: background var(--transition), color var(--transition);
+  font-size: 100%;
+  line-height: 1.6;
+}
+
+main {
+  grid-area: main;
+  background: var(--bg-main);
+  transition: background var(--transition);
+  padding: 2% 0;
+}
+
+/* ============================================================
+   Trennlinie
+   ============================================================ */
+.line2 {
+  border: none;
+  height: 5px;
+  background-color: var(--primary);
+  margin: 3% 0;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+  grid-area: header;
+  background: url("UeberUnsHeader.jpg") center/cover no-repeat;
+  width: 100%;
+  position: relative;
+  transition: all var(--transition);
+}
+
+/* ============================================================
+   KI-Assistent Sektion
+   ============================================================ */
+.Ki-section {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 2.5%;
+  padding: 2% 4%;
+}
+
+.Ki-section-text {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 2%;
+}
+
+.Ki-section-text h2 {
+  font-size: 250%;
+  color: var(--primary);
+  margin-bottom: 1%;
+}
+
+.Ki-section-text p {
+  font-size: 130%;
+  color: var(--text-primary);
+}
+
+.Ki-box {
+  background: var(--bg-card);
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 800px;
+  padding: 2%;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.Ki-box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 20px var(--glow);
+}
+
+.Ki-box img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  object-fit: cover;
+  margin-bottom: 1.5%;
+}
+
+.Ki-box h2 {
+  color: var(--primary);
+  font-size: 140%;
+  margin-bottom: 1.5%;
+}
+
+.Ki-box p {
+  color: var(--text-primary);
+  font-size: 100%;
+  line-height: 1.6;
+  margin-bottom: 1%;
+}
+
+/* ============================================================
+   Flip-Card
+   ============================================================ */
+.flip-card {
+  background-color: transparent;
+  width: 300px;
+  height: 300px;
+  border: 1px solid var(--primary);
+  margin: 3% 5%;
+}
+
+/* Innerer Container für 3D-Rotation */
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  /* Notwendig, damit Front und Back im 3D-Raum bleiben */
+}
+
+/* Hover Effekt: Karte wird um 180 Grad gedreht */
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+  /* Dreht die Karte horizontal */
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  /* Verhindert, dass die Rückseite durchscheint */
+}
+
+.flip-card-front {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  padding: 5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.flip-card-front h1,
+.flip-card-front h3 {
+  color: var(--primary);
+  margin-bottom: 2%;
+}
+
+.flip-card-front p {
+  font-size: 90%;
+  margin-bottom: 2%;
+}
+
+/* Rückseite der Karte */
+.flip-card-back {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  transform: rotateY(180deg);
+  /* Rückseite wird um 180 Grad gedreht */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flip-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ============================================================
+   FAQ Sektion
+   ============================================================ */
+.faq-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4%;
+  padding: 3% 4%;
+  background: var(--bg-main);
+}
+
+.faq-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.faq-intro h2 {
+  font-size: 200%;
+  margin-bottom: 2%;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.faq-intro h2 span {
+  color: var(--primary);
+}
+
+.faq-intro p {
+  color: var(--text-primary);
+  font-size: 110%;
+  line-height: 1.6;
+  margin-top: 2%;
+  text-align: center;
+}
+
+.faq-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5%;
+}
+
+.faq-item {
+  background: var(--bg-card);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: 0.3s ease;
+  margin-bottom: 1.5%;
+}
+
+.faq-item:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 20px var(--glow);
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2%;
+  cursor: pointer;
+}
+
+.faq-question h3 {
+  font-size: 110%;
+  font-weight: 600;
+  color: var(--primary);
+  flex: 1;
+  padding-right: 2%;
+}
+
+/* Toogle-Button für Auf-/Zu-Klappen */
+.faq-toggle {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-size: 120%;
+  transition: transform 0.3s ease;
+}
+
+/* Pfeil rotiert beim Öffnen des FAQ-Items */
+.faq-toggle::before {
+  content: "›";
+  display: block;
+  transform: rotate(90deg);
+  transition: transform 0.3s ease;
+}
+
+/* Geöffnetes FAQ: Pfeil nach unten */
+details[open] .faq-toggle::before {
+  transform: rotate(270deg);
+}
+
+.faq-answer-content {
+  padding: 0 2% 2%;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   Standorte Sektion
+   ============================================================ */
+.standorte-section {
+  text-align: center;
+  padding: 3% 4%;
+  background-color: var(--bg-main);
+}
+
+.standorte-section h2 {
+  font-size: 200%;
+  margin-bottom: 1.5%;
+  color: var(--primary);
+}
+
+.standorte-section p {
+  color: var(--text-primary);
+  margin-bottom: 2%;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.standorte-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5%;
+  justify-content: center;
+  margin-top: 2%;
+}
+
+.standorte-box {
+  background-color: var(--bg-card);
+  padding: 2%;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  width: 300px;
+  transition: 0.3s ease;
+}
+
+.standorte-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px var(--glow);
+}
+
+.standorte-box img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1.5%;
+}
+
+.standorte-box h3 {
+  font-size: 125%;
+  margin-bottom: 1%;
+  color: var(--primary);
+}
+
+.standorte-box p {
+  color: var(--text-primary);
+  margin-bottom: 1.5%;
+}
+
+.standorte-box a {
+  text-decoration: none;
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.standorte-box a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   CEO Sektion
+   ============================================================ */
+.CEO-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3%;
+  align-items: center;
+  justify-content: center;
+  padding: 3% 4%;
+}
+
+.CEO-intro {
+  text-align: center;
+  max-width: 1000px;
+}
+
+.CEO-intro h1 {
+  font-size: 200%;
+  color: var(--primary);
+  margin-bottom: 2%;
+}
+
+.CEO-intro h2 {
+  font-size: 130%;
+  color: var(--text-primary);
+  margin-bottom: 2%;
+}
+
+.CEO-intro p {
+  color: var(--text-primary);
+  font-size: 110%;
+  line-height: 1.6;
+  margin: 2% 0;
+}
+
+.CEO-intro img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: 10%;
+  border: 5px solid var(--primary);
+  margin: 3% auto 0;
+  display: block;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1200px) {
+  body {
+    grid-template-rows: 350px auto auto;
+  }
+
+  .Ki-section-text h2,
+  .CEO-intro h1,
+  .faq-intro h2,
+  .standorte-section h2 {
+    font-size: 180%;
+  }
+
+  .flip-card {
+    width: 280px;
+    height: 280px;
+    margin: 3% 3%;
+  }
+}
+
+@media (max-width: 1000px) {
+  body {
+    grid-template-rows: 300px auto auto;
+  }
+
+  .faq-section {
+    grid-template-columns: 1fr;
+    padding: 4% 3%;
+  }
+
+  .standorte-box {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .Ki-section-text h2 {
+    font-size: 160%;
+  }
+
+  .Ki-section-text p {
+    font-size: 110%;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    grid-template-rows: 250px auto auto;
+    font-size: 95%;
+  }
+
+  main {
+    padding: 3% 0;
+  }
+
+  .Ki-section {
+    flex-direction: column;
+    padding: 4% 3%;
+    gap: 3%;
+  }
+
+  .Ki-section-text h2 {
+    font-size: 140%;
+  }
+
+  .Ki-section-text p {
+    font-size: 100%;
+  }
+
+  .Ki-box {
+    padding: 4%;
+  }
+
+  .flip-card {
+    width: 260px;
+    height: 260px;
+    margin: 3% auto;
+  }
+
+  .faq-section {
+    padding: 5% 4%;
+    gap: 5%;
+  }
+
+  .faq-intro h2 {
+    font-size: 150%;
+  }
+
+  .faq-intro p {
+    font-size: 100%;
+  }
+
+  .faq-question h3 {
+    font-size: 100%;
+  }
+
+  .standorte-section {
+    padding: 5% 3%;
+  }
+
+  .standorte-section h2 {
+    font-size: 150%;
+  }
+
+  .standorte-container {
+    gap: 3%;
+  }
+
+  .CEO-section {
+    flex-direction: column;
+    gap: 4%;
+    padding: 5% 3%;
+  }
+
+  .CEO-intro h1 {
+    font-size: 150%;
+  }
+
+  .CEO-intro h2 {
+    font-size: 110%;
+  }
+
+  .CEO-intro p {
+    font-size: 100%;
+  }
+
+  .CEO-intro img {
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    grid-template-rows: 200px auto auto;
+    font-size: 90%;
+  }
+
+  .Ki-section {
+    padding: 5% 4%;
+  }
+
+  .Ki-section-text h2 {
+    font-size: 120%;
+  }
+
+  .Ki-section-text p {
+    font-size: 95%;
+  }
+
+  .Ki-box {
+    padding: 5%;
+  }
+
+  .Ki-box h2 {
+    font-size: 115%;
+  }
+
+  .Ki-box p {
+    font-size: 90%;
+  }
+
+  .flip-card {
+    width: 240px;
+    height: 240px;
+    margin: 4% auto;
+  }
+
+  .flip-card-front h1 {
+    font-size: 110%;
+  }
+
+  .flip-card-front h3 {
+    font-size: 100%;
+  }
+
+  .flip-card-front p {
+    font-size: 85%;
+  }
+
+  .faq-section {
+    padding: 6% 4%;
+  }
+
+  .faq-intro h2 {
+    font-size: 120%;
+  }
+
+  .faq-intro p {
+    font-size: 90%;
+  }
+
+  .faq-question {
+    padding: 4%;
+  }
+
+  .faq-question h3 {
+    font-size: 95%;
+  }
+
+  .faq-toggle {
+    width: 28px;
+    height: 28px;
+    font-size: 110%;
+  }
+
+  .faq-answer-content {
+    padding: 0 4% 4%;
+    font-size: 90%;
+  }
+
+  .standorte-section {
+    padding: 6% 4%;
+  }
+
+  .standorte-section h2 {
+    font-size: 120%;
+  }
+
+  .standorte-section p {
+    font-size: 90%;
+  }
+
+  .standorte-box {
+    padding: 4%;
+  }
+
+  .standorte-box h3 {
+    font-size: 110%;
+  }
+
+  .standorte-box p {
+    font-size: 90%;
+  }
+
+  .standorte-box img {
+    height: 150px;
+  }
+
+  .CEO-section {
+    padding: 6% 4%;
+  }
+
+  .CEO-intro h1 {
+    font-size: 120%;
+  }
+
+  .CEO-intro h2 {
+    font-size: 100%;
+  }
+
+  .CEO-intro p {
+    font-size: 90%;
+  }
+
+  .CEO-intro img {
+    max-width: 250px;
+    border-width: 3px;
+  }
+
+  .line2 {
+    height: 3px;
+    margin: 5% 0;
+  }
+}
+
+@media (max-width: 360px) {
+  body {
+    font-size: 85%;
+  }
+
+  .logo {
+    font-size: 100%;
+  }
+
+  .Ki-section-text h2,
+  .CEO-intro h1,
+  .faq-intro h2,
+  .standorte-section h2 {
+    font-size: 110%;
+  }
+
+  .flip-card {
+    width: 220px;
+    height: 220px;
+  }
+
+  .CEO-intro img {
+    max-width: 200px;
+  }
+}
